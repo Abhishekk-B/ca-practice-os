@@ -10,4 +10,10 @@ urlpatterns = [
     path("api/v1/public/", include("apps.public_site.urls")),
     path("api/v1/clients/", include("apps.clients.urls")),
     path("api/v1/", include("apps.documents.urls")),
+    path("api/v1/", include("apps.services.urls")),
+    path("api/v1/compliance/", include("apps.compliance.urls")),
+    path("api/v1/tasks/", include("apps.tasks.urls")),
+    path("api/v1/notifications/", include("apps.notifications.urls")),
+    path("api/v1/billing/", include("apps.billing.urls")),
+    path("api/v1/portal/", include("apps.portal.urls")),
 ]

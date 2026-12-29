@@ -44,6 +44,7 @@ INSTALLED_APPS = [
     "rest_framework_simplejwt.token_blacklist",
     "corsheaders",
     "django_filters",
+    "django_celery_beat",
     # Local apps
     "apps.core",
     "apps.accounts",
@@ -51,6 +52,12 @@ INSTALLED_APPS = [
     "apps.clients",
     "apps.public_site",
     "apps.documents",
+    "apps.services",
+    "apps.compliance",
+    "apps.notifications",
+    "apps.tasks",
+    "apps.billing",
+    "apps.portal",
 ]
 
 MIDDLEWARE = [
@@ -142,6 +149,11 @@ CELERY_RESULT_SERIALIZER = "json"
 CELERY_TIMEZONE = TIME_ZONE
 CELERY_TASK_ACKS_LATE = True
 CELERY_WORKER_PREFETCH_MULTIPLIER = 1
+CELERY_BEAT_SCHEDULER = "django_celery_beat.schedulers:DatabaseScheduler"
+
+# Email (console backend in dev; configure SMTP env vars for production)
+EMAIL_BACKEND = os.getenv("EMAIL_BACKEND", "django.core.mail.backends.console.EmailBackend")
+DEFAULT_FROM_EMAIL = os.getenv("DEFAULT_FROM_EMAIL", "noreply@capractice.in")
 
 # DRF
 REST_FRAMEWORK = {
@@ -167,6 +179,9 @@ REST_FRAMEWORK = {
 DOCUMENT_STORAGE_BACKEND = os.getenv("DOCUMENT_STORAGE_BACKEND", "mock")
 AWS_S3_REGION_NAME = os.getenv("AWS_S3_REGION_NAME", "ap-south-1")
 AWS_STORAGE_BUCKET_NAME = os.getenv("AWS_STORAGE_BUCKET_NAME", "")
+
+# Payment Gateway Webhooks
+RAZORPAY_WEBHOOK_SECRET = os.getenv("RAZORPAY_WEBHOOK_SECRET", "dev-razorpay-webhook-secret")
 
 # JWT & HttpOnly Refresh Cookie
 JWT_ACCESS_LIFETIME_MINUTES = int(os.getenv("JWT_ACCESS_TOKEN_LIFETIME_MINUTES", "15"))

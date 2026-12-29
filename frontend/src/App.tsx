@@ -6,11 +6,18 @@ import { LoginPage } from "@/features/auth/LoginPage";
 import { useAuthBootstrap } from "@/features/auth/useAuthBootstrap";
 import { DashboardHomePage } from "@/features/dashboard/DashboardHomePage";
 import { DashboardLayout } from "@/features/dashboard/DashboardLayout";
+import { BillingPage } from "@/features/dashboard/billing/BillingPage";
 import { ClientsPage } from "@/features/dashboard/clients/ClientsPage";
+import { ComplianceCalendarPage } from "@/features/dashboard/compliance/ComplianceCalendarPage";
 import { DocumentVaultPage } from "@/features/dashboard/documents/DocumentVaultPage";
 import { DocumentsIndexPage } from "@/features/dashboard/documents/DocumentsIndexPage";
+import { ServicesPage } from "@/features/dashboard/services/ServicesPage";
+import { TaskBoardPage } from "@/features/dashboard/tasks/TaskBoardPage";
+import { PortalBillingPage } from "@/features/portal/PortalBillingPage";
+import { PortalDocumentsPage } from "@/features/portal/PortalDocumentsPage";
 import { PortalHomePage } from "@/features/portal/PortalHomePage";
 import { PortalLayout } from "@/features/portal/PortalLayout";
+import { PortalTasksPage } from "@/features/portal/PortalTasksPage";
 import { PublicHomePage } from "@/features/public/PublicHomePage";
 import { PublicLayout } from "@/features/public/PublicLayout";
 import { useAuthStore } from "@/stores/authStore";
@@ -70,7 +77,11 @@ function AppRoutes() {
         <Route index element={<DashboardHomePage />} />
         <Route path="clients" element={<ClientsPage />} />
         <Route path="clients/:clientId/documents" element={<DocumentVaultPage />} />
+        <Route path="services" element={<ServicesPage />} />
+        <Route path="compliance" element={<ComplianceCalendarPage />} />
+        <Route path="tasks" element={<TaskBoardPage />} />
         <Route path="documents" element={<DocumentsIndexPage />} />
+        <Route path="billing" element={<BillingPage />} />
       </Route>
 
       {/* 3. Client Portal */}
@@ -83,6 +94,9 @@ function AppRoutes() {
         }
       >
         <Route index element={<PortalHomePage />} />
+        <Route path="documents" element={<PortalDocumentsPage />} />
+        <Route path="tasks" element={<PortalTasksPage />} />
+        <Route path="billing" element={<PortalBillingPage />} />
       </Route>
 
       <Route path="*" element={<Navigate to="/" replace />} />

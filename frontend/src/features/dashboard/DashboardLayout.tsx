@@ -1,6 +1,10 @@
 import {
+  Briefcase,
   Building2,
+  CalendarClock,
+  CheckSquare,
   FolderLock,
+  IndianRupee,
   LayoutDashboard,
   LogOut,
   Menu,
@@ -10,6 +14,7 @@ import {
 import { NavLink, Outlet, useNavigate } from "react-router-dom";
 
 import { Button, StatusBadge } from "@/components/ui/Primitives";
+import { NotificationBell } from "@/features/notifications/NotificationBell";
 import { apiRequest } from "@/lib/api";
 import { useAuthStore } from "@/stores/authStore";
 
@@ -57,9 +62,25 @@ export function DashboardLayout() {
               <Users className="h-4 w-4" />
               Client CRM
             </NavLink>
+            <NavLink to="/dashboard/services" className={navLinkClass}>
+              <Briefcase className="h-4 w-4" />
+              Services &amp; Onboarding
+            </NavLink>
+            <NavLink to="/dashboard/compliance" className={navLinkClass}>
+              <CalendarClock className="h-4 w-4" />
+              Compliance Calendar
+            </NavLink>
+            <NavLink to="/dashboard/tasks" className={navLinkClass}>
+              <CheckSquare className="h-4 w-4" />
+              Task Board
+            </NavLink>
             <NavLink to="/dashboard/documents" className={navLinkClass}>
               <FolderLock className="h-4 w-4" />
               Document Vault
+            </NavLink>
+            <NavLink to="/dashboard/billing" className={navLinkClass}>
+              <IndianRupee className="h-4 w-4" />
+              Billing &amp; Receivables
             </NavLink>
           </nav>
           <div className="border-t border-slate-200 p-4 text-xs text-slate-500">
@@ -83,6 +104,7 @@ export function DashboardLayout() {
             <span className="text-sm font-semibold text-slate-900">Practice Management</span>
           </div>
           <div className="flex items-center gap-3">
+            <NotificationBell />
             <StatusBadge label={user?.role ?? "STAFF"} tone="info" />
             <Button variant="secondary" size="sm" onClick={handleLogout}>
               <LogOut className="h-4 w-4" />

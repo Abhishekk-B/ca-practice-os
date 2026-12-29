@@ -3,6 +3,7 @@ import sys
 from pathlib import Path
 
 from celery import Celery
+from celery.schedules import crontab
 from kombu import Exchange, Queue
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -23,5 +24,13 @@ app.conf.task_queues = (
 app.conf.task_default_queue = "default"
 app.conf.task_default_exchange = "default"
 app.conf.task_default_routing_key = "default"
+
+app.conf.beat_schedule = {
+    "generate-upcoming-compliance-events-daily": {
+        "task": "apps.compliance.tasks.generate_upcoming_compliance_events_task",
+        "schedule": crontab(hour=1, minute=0),
+        "options": {"queue": "default"},
+    },
+}
 
 app.autodiscover_tasks()
