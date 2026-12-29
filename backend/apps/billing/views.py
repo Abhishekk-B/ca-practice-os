@@ -106,7 +106,7 @@ class FeeInvoiceViewSet(viewsets.ModelViewSet):
 class ReceivablesAgingSummaryView(APIView):
     """GET /api/v1/billing/aging-summary/"""
 
-    permission_classes = [IsAuthenticated]
+    permission_classes = [BillingInvoicePermission]
 
     def get(self, request: Request) -> Response:
         summary = services.get_receivables_aging_summary(user=request.user)

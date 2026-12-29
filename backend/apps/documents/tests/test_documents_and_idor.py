@@ -49,7 +49,7 @@ def test_two_step_upload_scan_and_safe_download(django_capture_on_commit_callbac
 
     # Download blocked while PENDING
     blocked_dl = api.get(reverse("documents:document-download", args=[doc_id]))
-    assert blocked_dl.status_code == 409
+    assert blocked_dl.status_code == 403
     assert blocked_dl.data["code"] == "DOCUMENT_NOT_SAFE"
 
     # Step 2: Confirm upload; capture on_commit to execute Celery task eagerly
@@ -94,7 +94,7 @@ def test_infected_document_cannot_be_downloaded() -> None:
     api = APIClient()
     api.force_authenticate(user=partner)
     dl_resp = api.get(reverse("documents:document-download", args=[doc.id]))
-    assert dl_resp.status_code == 409
+    assert dl_resp.status_code == 403
     assert dl_resp.data["code"] == "DOCUMENT_NOT_SAFE"
 
 

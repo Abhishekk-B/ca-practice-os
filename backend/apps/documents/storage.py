@@ -9,6 +9,42 @@ from django.conf import settings
 _FILENAME_CLEAN_RE = re.compile(r"[^A-Za-z0-9._-]+")
 MAX_PRESIGNED_EXPIRY_SECONDS = 300
 
+_EXECUTABLE_SIGNATURES = (
+    b"MZ",              # Windows PE/EXE/DLL
+    b"\x7fELF",         # Linux ELF binary
+    b"\xca\xfe\xba\xbe", # Mach-O universal / Java class
+    b"\xfe\xed\xfa",    # Mach-O
+    b"#!",              # Shell script shebang
+)
+
+_EXPECTED_MAGIC_PREFIXES: dict[str, tuple[bytes, ...]] = {
+    "application/pdf": (b"%PDF-",),
+    "image/png": (b"\x89PNG\r\n\x1a\n",),
+    "image/jpeg": (b"\xff\xd8\xff",),
+    "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": (b"PK\x03\x04",),
+}
+
+
+def validate_magic_bytes(*, file_bytes: bytes, content_type: str) -> tuple[bool, str]:
+    """
+    Validate leading magic bytes against claimed content_type and block executables.
+    Returns (is_valid, reason).
+    """
+    if not file_bytes:
+        return True, ""
+
+    for sig in _EXECUTABLE_SIGNATURES:
+        if file_bytes.startswith(sig):
+            return False, "Executable or script file signature is forbidden."
+
+    expected_prefixes = _EXPECTED_MAGIC_PREFIXES.get(content_type)
+    if expected_prefixes is not None and not any(
+        file_bytes.startswith(prefix) for prefix in expected_prefixes
+    ):
+        return False, f"File magic bytes do not match claimed content type '{content_type}'."
+
+    return True, ""
+
 
 def sanitize_filename(filename: str) -> str:
     """Strip path segments and unsafe characters from uploaded filenames."""

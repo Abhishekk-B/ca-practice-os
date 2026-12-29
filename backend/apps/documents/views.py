@@ -62,6 +62,7 @@ class ClientDocumentUploadUrlView(APIView):
             file_size_bytes=serializer.validated_data["file_size_bytes"],
             sha256_hash=serializer.validated_data["sha256_hash"],
             document_id=serializer.validated_data["document_id"],
+            file_header_b64=serializer.validated_data["file_header_b64"],
             ip_address=get_client_ip(request),
         )
         return Response(
@@ -89,6 +90,7 @@ class DocumentConfirmUploadView(APIView):
             document_id=document_id,
             version_id=serializer.validated_data["version_id"],
             sha256_hash=serializer.validated_data["sha256_hash"],
+            file_header_b64=serializer.validated_data["file_header_b64"],
             ip_address=get_client_ip(request),
         )
         return Response(

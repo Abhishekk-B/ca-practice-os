@@ -55,8 +55,10 @@ class UploadUrlRequestSerializer(serializers.Serializer):
     file_size_bytes = serializers.IntegerField(min_value=0, required=False, default=0)
     sha256_hash = serializers.CharField(max_length=64, required=False, allow_blank=True, default="")
     document_id = serializers.UUIDField(required=False, allow_null=True, default=None)
+    file_header_b64 = serializers.CharField(max_length=1024, required=False, allow_blank=True, default="")
 
 
 class ConfirmUploadSerializer(serializers.Serializer):
     version_id = serializers.UUIDField(required=False, allow_null=True, default=None)
     sha256_hash = serializers.CharField(max_length=64, required=False, allow_blank=True, default="")
+    file_header_b64 = serializers.CharField(max_length=1024, required=False, allow_blank=True, default="")

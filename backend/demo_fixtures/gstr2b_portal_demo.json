@@ -1,0 +1,121 @@
+{
+  "gstin": "27AAACV4567D1Z2",
+  "fp": "052026",
+  "data": {
+    "docdata": {
+      "b2b": [
+        {
+          "ctin": "27AAACB9876K1Z3",
+          "trdnm": "Bharat Industrial Automation Pvt Ltd",
+          "inv": [
+            {
+              "inum": "INV-VP-001",
+              "idt": "2026-05-02",
+              "txval": 15000.0,
+              "camt": 1350.0,
+              "samt": 1350.0,
+              "iamt": 0.0,
+              "val": 17700.0
+            },
+            {
+              "inum": "INV-VP-002",
+              "idt": "2026-05-05",
+              "txval": 24000.0,
+              "camt": 2160.0,
+              "samt": 2160.0,
+              "iamt": 0.0,
+              "val": 28320.0
+            }
+          ]
+        },
+        {
+          "ctin": "29AAACN4321M1Z7",
+          "trdnm": "CloudScale Infra India Pvt Ltd",
+          "inv": [
+            {
+              "inum": "INV-VP-003",
+              "idt": "2026-05-08",
+              "txval": 40000.0,
+              "camt": 0.0,
+              "samt": 0.0,
+              "iamt": 7200.0,
+              "val": 47200.0
+            },
+            {
+              "inum": "INV-VP-004",
+              "idt": "2026-05-11",
+              "txval": 12500.0,
+              "camt": 0.0,
+              "samt": 0.0,
+              "iamt": 2250.0,
+              "val": 14750.0
+            }
+          ]
+        },
+        {
+          "ctin": "27AADCS1122E1Z9",
+          "trdnm": "Sahyadri Precision Tooling LLP",
+          "inv": [
+            {
+              "inum": "INV-VP-005",
+              "idt": "2026-05-14",
+              "txval": 30000.0,
+              "camt": 2700.0,
+              "samt": 2700.0,
+              "iamt": 0.0,
+              "val": 35400.0
+            },
+            {
+              "inum": "INVVP006",
+              "idt": "2026-05-16",
+              "txval": 10000.0,
+              "camt": 900.5,
+              "samt": 900.5,
+              "iamt": 0.0,
+              "val": 11801.0
+            }
+          ]
+        },
+        {
+          "ctin": "27AAACE7788P1Z1",
+          "trdnm": "Eastern Alloys & Castings Ltd",
+          "inv": [
+            {
+              "inum": "INV-VP-007",
+              "idt": "2026-05-18",
+              "txval": 22000.0,
+              "camt": 1980.0,
+              "samt": 1980.0,
+              "iamt": 0.0,
+              "val": 25960.0
+            },
+            {
+              "inum": "INV-PORTAL-901",
+              "idt": "2026-05-22",
+              "txval": 8500.0,
+              "camt": 765.0,
+              "samt": 765.0,
+              "iamt": 0.0,
+              "val": 10030.0
+            }
+          ]
+        },
+        {
+          "ctin": "27AAHCM5544L1Z6",
+          "trdnm": "Metro Industrial Lubricants",
+          "inv": [
+            {
+              "inum": "INV-PORTAL-902",
+              "idt": "2026-05-25",
+              "txval": 6000.0,
+              "camt": 540.0,
+              "samt": 540.0,
+              "iamt": 0.0,
+              "val": 7080.0
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,4 +1,6 @@
 """Business logic for 2-step document uploads, scan dispatch, and secure downloads."""
+import base64
+import binascii
 from typing import Any
 from uuid import UUID
 
@@ -20,6 +22,7 @@ from .storage import (
     build_quarantine_s3_key,
     generate_presigned_get_url,
     generate_presigned_put_url,
+    validate_magic_bytes,
 )
 from .tasks import scan_document_version
 
@@ -36,6 +39,33 @@ ALLOWED_CONTENT_TYPES = frozenset(
 )
 
 
+def _decode_header_bytes(file_header_b64: str) -> bytes:
+    """Decode base64 leading file bytes or raise a clean 400 validation error."""
+    cleaned = file_header_b64.strip()
+    if not cleaned:
+        return b""
+    try:
+        return base64.b64decode(cleaned, validate=True)
+    except (binascii.Error, ValueError) as exc:
+        raise ApplicationError(
+            message="Invalid base64 encoding in file_header_b64.",
+            code="INVALID_FILE_HEADER",
+            status_code=status.HTTP_400_BAD_REQUEST,
+        ) from exc
+
+
+def _assert_valid_magic_bytes(*, file_header_b64: str, content_type: str) -> None:
+    """Reject spoofed files or executable signatures when header bytes are supplied."""
+    header_bytes = _decode_header_bytes(file_header_b64)
+    is_valid, reason = validate_magic_bytes(file_bytes=header_bytes, content_type=content_type)
+    if not is_valid:
+        raise ApplicationError(
+            message=reason,
+            code="INVALID_FILE_MAGIC_BYTES",
+            status_code=status.HTTP_400_BAD_REQUEST,
+        )
+
+
 @transaction.atomic
 def request_upload_url(
     *,
@@ -49,6 +79,7 @@ def request_upload_url(
     file_size_bytes: int = 0,
     sha256_hash: str = "",
     document_id: UUID | None = None,
+    file_header_b64: str = "",
     ip_address: str | None = None,
 ) -> dict[str, Any]:
     """Step 1: Authorize client_org access and issue a quarantine pre-signed PUT URL."""
@@ -62,6 +93,8 @@ def request_upload_url(
             code="UNSUPPORTED_FILE_TYPE",
             status_code=status.HTTP_400_BAD_REQUEST,
         )
+
+    _assert_valid_magic_bytes(file_header_b64=file_header_b64, content_type=content_type)
 
     if document_id is not None:
         document = Document.objects.filter(id=document_id, client_org=client_org).first()
@@ -134,6 +167,7 @@ def confirm_document_upload(
     document_id: str | UUID,
     version_id: UUID | None = None,
     sha256_hash: str = "",
+    file_header_b64: str = "",
     ip_address: str | None = None,
 ) -> DocumentVersion:
     """Step 2: Mark upload confirmed and enqueue async ClamAV scan on `default` queue."""
@@ -144,6 +178,11 @@ def confirm_document_upload(
     )
     if version is None:
         raise Http404("Document not found.")
+
+    _assert_valid_magic_bytes(
+        file_header_b64=file_header_b64,
+        content_type=version.content_type,
+    )
 
     if sha256_hash:
         version.sha256_hash = sha256_hash.strip().lower()
@@ -187,7 +226,7 @@ def generate_download_url(
         raise ApplicationError(
             message=f"Document cannot be downloaded while scan status is '{version.scan_status}'.",
             code="DOCUMENT_NOT_SAFE",
-            status_code=status.HTTP_409_CONFLICT,
+            status_code=status.HTTP_403_FORBIDDEN,
         )
 
     download_url = generate_presigned_get_url(

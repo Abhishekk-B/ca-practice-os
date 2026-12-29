@@ -5,10 +5,11 @@ from .base import *  # noqa: F401, F403
 
 DEBUG = False
 JWT_COOKIE_SECURE = False
+AI_PROVIDER = "mock"
 
-# Use PostgreSQL when POSTGRES_HOST is explicitly provided for CI/Docker tests;
-# otherwise use fast isolated SQLite in-memory DB for local unit tests.
-if not os.getenv("USE_POSTGRES_FOR_TESTS", "").strip().lower() in {"1", "true", "yes"}:
+# Run against PostgreSQL + pgvector when POSTGRES_HOST is configured (required for HNSW/tsvector);
+# fallback to SQLite only when explicitly requested via USE_SQLITE_FOR_TESTS=1.
+if os.getenv("USE_SQLITE_FOR_TESTS", "").strip().lower() in {"1", "true", "yes"}:
     DATABASES = {
         "default": {
             "ENGINE": "django.db.backends.sqlite3",

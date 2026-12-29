@@ -16,15 +16,15 @@ BILLING_ADMIN_ROLES = frozenset(
 def get_accessible_invoices(*, user: User) -> QuerySet[FeeInvoice]:
     """
     Return FeeInvoices strictly scoped by RBAC role:
-    - CLIENT_ACCOUNTANT: denied (none)
+    - CLIENT_ACCOUNTANT & ARTICLE_ASSISTANT: denied (none)
     - CLIENT_ADMIN: only linked ClientOrganizations
     - MANAGING_PARTNER / PARTNER / BILLING_ADMIN: all firm invoices
-    - Other CA staff: only assigned ClientOrganizations
+    - MANAGER: only assigned ClientOrganizations
     """
     if not user or not user.is_authenticated or not user.is_active or user.is_deleted:
         return FeeInvoice.objects.none()
 
-    if user.role == UserRole.CLIENT_ACCOUNTANT:
+    if user.role in {UserRole.CLIENT_ACCOUNTANT, UserRole.ARTICLE_ASSISTANT}:
         return FeeInvoice.objects.none()
 
     base_qs = FeeInvoice.objects.select_related("client_org").prefetch_related("payments")

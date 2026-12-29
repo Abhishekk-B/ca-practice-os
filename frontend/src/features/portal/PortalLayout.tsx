@@ -65,6 +65,9 @@ export function PortalLayout() {
               Billing &amp; Invoices
             </NavLink>
           ) : null}
+          <NavLink to="/portal/assistant" className={tabClass}>
+            AI Assistant
+          </NavLink>
         </nav>
       </header>
       <main className="mx-auto max-w-6xl px-6 py-8">

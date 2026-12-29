@@ -12,8 +12,8 @@ BILLING_WRITE_ROLES = frozenset(
 
 class BillingInvoicePermission(BasePermission):
     """
-    - CLIENT_ACCOUNTANT is strictly blocked from viewing/paying invoices.
-    - CLIENT_ADMIN & assigned CA staff have read-only access to scoped invoices.
+    - CLIENT_ACCOUNTANT and ARTICLE_ASSISTANT are strictly blocked from viewing/paying invoices.
+    - CLIENT_ADMIN & MANAGER have read-only access to scoped invoices.
     - MANAGING_PARTNER, PARTNER, BILLING_ADMIN may create/update/send/record payments.
     """
 
@@ -23,7 +23,7 @@ class BillingInvoicePermission(BasePermission):
         user = request.user
         if not user or not user.is_authenticated:
             return False
-        if user.role == UserRole.CLIENT_ACCOUNTANT:
+        if user.role in {UserRole.CLIENT_ACCOUNTANT, UserRole.ARTICLE_ASSISTANT}:
             return False
         if request.method in SAFE_METHODS:
             return user.is_ca_staff or user.role == UserRole.CLIENT_ADMIN

@@ -2,6 +2,7 @@
 import logging
 
 from celery import shared_task
+from django.db import transaction
 from django.utils import timezone
 
 from apps.audit.services import log_audit_event
@@ -49,4 +50,11 @@ def scan_document_version(self, version_id: str) -> str:
             "scan_status": verdict,
         },
     )
+
+    if verdict == ScanStatus.SAFE:
+        from apps.rag_assistant.tasks import index_document_version
+
+        version_uuid_str = str(version.id)
+        transaction.on_commit(lambda: index_document_version.delay(version_uuid_str))
+
     return verdict

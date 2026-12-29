@@ -16,4 +16,8 @@ urlpatterns = [
     path("api/v1/notifications/", include("apps.notifications.urls")),
     path("api/v1/billing/", include("apps.billing.urls")),
     path("api/v1/portal/", include("apps.portal.urls")),
+    path("api/v1/ai/", include("apps.ai_gateway.urls")),
+    path("api/v1/", include("apps.gst_recon.urls")),
+    path("api/v1/", include("apps.invoice_ai.urls")),
+    path("api/v1/", include("apps.rag_assistant.urls")),
 ]

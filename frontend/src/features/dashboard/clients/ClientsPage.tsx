@@ -1,5 +1,16 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Building2, FolderLock, Layers, Pencil, Plus, Search, UserCheck } from "lucide-react";
+import {
+  Bot,
+  Building2,
+  FileSearch,
+  FileSpreadsheet,
+  FolderLock,
+  Layers,
+  Pencil,
+  Plus,
+  Search,
+  UserCheck,
+} from "lucide-react";
 import { type FormEvent, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 
@@ -252,13 +263,34 @@ export function ClientsPage() {
                           />
                         </td>
                         <td className="px-4 py-3 text-right">
-                          <div className="inline-flex items-center gap-2">
+                          <div className="inline-flex flex-wrap items-center justify-end gap-1.5">
                             <Link
                               to={`/dashboard/clients/${client.id}/documents`}
-                              className="inline-flex items-center gap-1 rounded-lg border border-slate-300 px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-100"
+                              className="inline-flex items-center gap-1 rounded-lg border border-slate-300 px-2 py-1 text-xs font-medium text-slate-700 hover:bg-slate-100"
                             >
                               <FolderLock className="h-3.5 w-3.5" />
                               Vault
+                            </Link>
+                            <Link
+                              to={`/dashboard/clients/${client.id}/gst-recon`}
+                              className="inline-flex items-center gap-1 rounded-lg border border-slate-300 px-2 py-1 text-xs font-medium text-slate-700 hover:bg-slate-100"
+                            >
+                              <FileSpreadsheet className="h-3.5 w-3.5" />
+                              Recon
+                            </Link>
+                            <Link
+                              to={`/dashboard/clients/${client.id}/invoices`}
+                              className="inline-flex items-center gap-1 rounded-lg border border-slate-300 px-2 py-1 text-xs font-medium text-slate-700 hover:bg-slate-100"
+                            >
+                              <FileSearch className="h-3.5 w-3.5" />
+                              OCR
+                            </Link>
+                            <Link
+                              to={`/dashboard/clients/${client.id}/assistant`}
+                              className="inline-flex items-center gap-1 rounded-lg border border-slate-300 px-2 py-1 text-xs font-medium text-slate-700 hover:bg-slate-100"
+                            >
+                              <Bot className="h-3.5 w-3.5" />
+                              AI
                             </Link>
                             <Button
                               variant="secondary"

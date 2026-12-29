@@ -58,6 +58,10 @@ INSTALLED_APPS = [
     "apps.tasks",
     "apps.billing",
     "apps.portal",
+    "apps.ai_gateway",
+    "apps.gst_recon",
+    "apps.invoice_ai",
+    "apps.rag_assistant",
 ]
 
 MIDDLEWARE = [
@@ -182,6 +186,13 @@ AWS_STORAGE_BUCKET_NAME = os.getenv("AWS_STORAGE_BUCKET_NAME", "")
 
 # Payment Gateway Webhooks
 RAZORPAY_WEBHOOK_SECRET = os.getenv("RAZORPAY_WEBHOOK_SECRET", "dev-razorpay-webhook-secret")
+
+# AI Gateway (set AI_PROVIDER=gemini with GEMINI_API_KEY in prod)
+AI_PROVIDER = os.getenv("AI_PROVIDER", "mock")
+GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "")
+GEMINI_LLM_MODEL = os.getenv("GEMINI_LLM_MODEL", "gemini-2.5-flash")
+GEMINI_OCR_MODEL = os.getenv("GEMINI_OCR_MODEL", "gemini-2.5-flash")
+GEMINI_EMBEDDING_MODEL = os.getenv("GEMINI_EMBEDDING_MODEL", "text-embedding-004")
 
 # JWT & HttpOnly Refresh Cookie
 JWT_ACCESS_LIFETIME_MINUTES = int(os.getenv("JWT_ACCESS_TOKEN_LIFETIME_MINUTES", "15"))

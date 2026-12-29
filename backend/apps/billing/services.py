@@ -431,9 +431,9 @@ def verify_and_ingest_razorpay_webhook(
 
 def get_receivables_aging_summary(*, user: User) -> dict[str, Any]:
     """Compute role-scoped receivables aging buckets in exact Decimal precision."""
-    if user.role == UserRole.CLIENT_ACCOUNTANT:
+    if user.role in {UserRole.CLIENT_ACCOUNTANT, UserRole.ARTICLE_ASSISTANT}:
         raise ApplicationError(
-            message="Client Accountants do not have access to billing summaries.",
+            message="You do not have access to billing summaries.",
             code="PERMISSION_DENIED",
             status_code=status.HTTP_403_FORBIDDEN,
         )
