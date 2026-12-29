@@ -1,0 +1,101 @@
+import type { ReactNode } from "react";
+import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
+
+import { LoadingSkeleton } from "@/components/ui/Primitives";
+import { LoginPage } from "@/features/auth/LoginPage";
+import { useAuthBootstrap } from "@/features/auth/useAuthBootstrap";
+import { DashboardHomePage } from "@/features/dashboard/DashboardHomePage";
+import { DashboardLayout } from "@/features/dashboard/DashboardLayout";
+import { ClientsPage } from "@/features/dashboard/clients/ClientsPage";
+import { DocumentVaultPage } from "@/features/dashboard/documents/DocumentVaultPage";
+import { DocumentsIndexPage } from "@/features/dashboard/documents/DocumentsIndexPage";
+import { PortalHomePage } from "@/features/portal/PortalHomePage";
+import { PortalLayout } from "@/features/portal/PortalLayout";
+import { PublicHomePage } from "@/features/public/PublicHomePage";
+import { PublicLayout } from "@/features/public/PublicLayout";
+import { useAuthStore } from "@/stores/authStore";
+
+interface ProtectedRouteProps {
+  children: ReactNode;
+  requireScope: "staff" | "client";
+}
+
+function ProtectedRoute({ children, requireScope }: ProtectedRouteProps) {
+  const user = useAuthStore((state) => state.user);
+  const isBootstrapping = useAuthStore((state) => state.isBootstrapping);
+
+  if (isBootstrapping) {
+    return (
+      <div className="mx-auto max-w-4xl space-y-4 p-8">
+        <LoadingSkeleton className="h-10 w-1/3" />
+        <LoadingSkeleton className="h-32 w-full" />
+      </div>
+    );
+  }
+
+  if (!user) {
+    return <Navigate to="/login" replace />;
+  }
+  if (requireScope === "staff" && !user.is_ca_staff) {
+    return <Navigate to="/portal" replace />;
+  }
+  if (requireScope === "client" && !user.is_client_user) {
+    return <Navigate to="/dashboard" replace />;
+  }
+  return <>{children}</>;
+}
+
+function AppRoutes() {
+  useAuthBootstrap();
+
+  return (
+    <Routes>
+      {/* 1. Public CA Portfolio */}
+      <Route element={<PublicLayout />}>
+        <Route path="/" element={<PublicHomePage />} />
+      </Route>
+
+      {/* Auth */}
+      <Route path="/login" element={<LoginPage />} />
+
+      {/* 2. CA Staff Dashboard */}
+      <Route
+        path="/dashboard"
+        element={
+          <ProtectedRoute requireScope="staff">
+            <DashboardLayout />
+          </ProtectedRoute>
+        }
+      >
+        <Route index element={<DashboardHomePage />} />
+        <Route path="clients" element={<ClientsPage />} />
+        <Route path="clients/:clientId/documents" element={<DocumentVaultPage />} />
+        <Route path="documents" element={<DocumentsIndexPage />} />
+      </Route>
+
+      {/* 3. Client Portal */}
+      <Route
+        path="/portal"
+        element={
+          <ProtectedRoute requireScope="client">
+            <PortalLayout />
+          </ProtectedRoute>
+        }
+      >
+        <Route index element={<PortalHomePage />} />
+      </Route>
+
+      <Route path="*" element={<Navigate to="/" replace />} />
+    </Routes>
+  );
+}
+
+export function App() {
+  return (
+    <BrowserRouter>
+      <AppRoutes />
+    </BrowserRouter>
+  );
+}
+
+export default App;
